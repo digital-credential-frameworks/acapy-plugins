@@ -1,6 +1,6 @@
 # Plugin Release Status
 
-> **Note:** Release notes are also published as [GitHub Releases](https://github.com/openwallet-foundation/acapy-plugins/releases). This file may be phased out in favor of the CHANGELOG and release tags; feedback welcome.
+> **Note:** Release notes are also published as [GitHub Releases](https://github.com/digital-credential-frameworks/acapy-plugins/releases). This file may be phased out in favor of the CHANGELOG and release tags; feedback welcome.
 
 ## ACA-Py Release 1.8.0
 

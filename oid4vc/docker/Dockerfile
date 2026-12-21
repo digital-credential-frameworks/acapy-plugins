@@ -57,7 +57,7 @@ COPY mso_mdoc/ mso_mdoc/
 COPY sd_jwt_vc/ sd_jwt_vc/
 COPY oid4vc/ oid4vc/
 COPY oid4vc_keycloak/ oid4vc_keycloak/
-ADD https://github.com/openwallet-foundation/acapy-plugins.git#main:status_list/status_list/ status_list/
+ADD https://github.com/digital-credential-frameworks/acapy-plugins.git#main:status_list/status_list/ status_list/
 COPY docker/*.yml ./
 
 

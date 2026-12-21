@@ -135,7 +135,7 @@ FROM ghcr.io/openwallet-foundation/acapy:py3.12-1.1.0
 USER root
 
 # install plugins as binaries
-RUN pip install git+https://github.com/openwallet-foundation/acapy-plugins@main#subdirectory=cheqd
+RUN pip install git+https://github.com/digital-credential-frameworks/acapy-plugins@main#subdirectory=cheqd
 
 USER $user
 COPY ./configs configs

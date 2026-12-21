@@ -76,7 +76,7 @@ class WitnessManager:
         connections that were set up manually by an operator (see the log
         message in `manager.auto_witness_setup`) rather than via the
         automatic invitation flow. This fallback is not currently indexed
-        upstream (see openwallet-foundation/acapy#4234, which proposes
+        upstream (see digital-credential-frameworks/acapy#4234, which proposes
         adding `alias` to `ConnRecord.TAG_NAMES`); once that lands and this
         plugin's acapy-agent dependency is bumped to a release containing
         it, this same call becomes an indexed lookup automatically, with

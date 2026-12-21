@@ -4,7 +4,7 @@
 
 This plugin provides mechanism to persist both inbound and outbound messages, deliver messages and webhooks, and dispatch events.
 
-For receiving inbound messages, you have an option to either setup a mediator or a relay [supports [direct response](https://github.com/hyperledger/aries-rfcs/tree/main/features/0092-transport-return-route#aries-rfc-0092-transports-return-route)].
+For receiving inbound messages, you have an option to either setup a mediator or a relay [supports [direct response](https://github.com/decentralized-identity/aries-rfcs/tree/main/features/0092-transport-return-route#aries-rfc-0092-transports-return-route)].
 
 ```mermaid
   flowchart LR;
@@ -35,7 +35,7 @@ For the outbound scenario:
 
 The code for the Deliverer and Relay processes are in the `redis_events.v1_0.services.deliverer` and `redis_events.v1_0.services.redis_relay` directories, respectively. The `redis_events.v1_0.status_endpoint` directory contains code for health endpoints that is used by both of these processes.
 
-The `docker` [directory](https://github.com/openwallet-foundation/acapy-plugins/blob/main/redis_events/docker) contains a dockerfile (and instructions) for running ACA-Py with the redis plugin.
+The `docker` [directory](https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/redis_events/docker) contains a dockerfile (and instructions) for running ACA-Py with the redis plugin.
 
 ## Configuration
 
