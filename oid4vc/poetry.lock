@@ -3797,7 +3797,7 @@ aca-py = ["acapy-agent (>=1.8.0,<1.9.0)"]
 
 [package.source]
 type = "git"
-url = "https://github.com/openwallet-foundation/acapy-plugins.git"
+url = "https://github.com/digital-credential-frameworks/acapy-plugins.git"
 reference = "main"
 resolved_reference = "ca9694a1d5915e1d0639452ba2a350f24688f184"
 subdirectory = "x509_certs"
@@ -3963,4 +3963,4 @@ sd-jwt-vc = ["jsonpointer", "x509-certs"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "a2674a004c835a2f9067d64af9c8f07ec80c501c1adcef3c9aa12effbae8055b"
+content-hash = "ad6bf5492f835f27a43b1b60c253cbe3f901bbadef43f490ff2b86885caeb4df"

@@ -394,5 +394,5 @@ def post_process_routes(app: web.Application):
     if "tags" not in app._state["swagger_dict"]:
         app._state["swagger_dict"]["tags"] = []
     app._state["swagger_dict"]["tags"].append(
-        {"name": "drpc", "description": "DIDComm RPC between Aries agents"}
+        {"name": "drpc", "description": "DIDComm RPC between agents"}
     )

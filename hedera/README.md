@@ -7,9 +7,9 @@ This plugin provides components for adding [Hedera DID method](https://github.co
 ### Structure
 Under the hood, the plugin consists from following core components:
 - Hedera DID
-  - HederaDIDResolver (implementation of [BaseDIDResolver](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/resolver/base.py#L70) interface)
+  - HederaDIDResolver (implementation of [BaseDIDResolver](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/resolver/base.py#L70) interface)
   - HederaDIDRegistrar
-- HederaAnonCredsRegistry (implementation of both [BaseAnonCredsResolver](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/base.py#L109) and [BaseAnonCredsRegistrar](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/base.py#L141) interfaces)
+- HederaAnonCredsRegistry (implementation of both [BaseAnonCredsResolver](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/base.py#L109) and [BaseAnonCredsRegistrar](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/base.py#L141) interfaces)
 
 ### API updates
 
@@ -30,7 +30,7 @@ Other operations with Hedera DID and AnonCreds registry supported via existing A
 
 The repo contains an interactive demo of ACA-Py + Hedera plugin that can be used to test Hedera DID and AnonCreds Registry functionality.
 
-Please see corresponding [demo folder and README](https://github.com/openwallet-foundation/acapy-plugins/tree/main/hedera/demo)
+Please see corresponding [demo folder and README](https://github.com/digital-credential-frameworks/acapy-plugins/tree/main/hedera/demo)
 
 ## Usage
 
@@ -49,7 +49,7 @@ Please see corresponding [demo folder and README](https://github.com/openwallet-
     - Can be obtained by creating developer account on [Hedera Dev Portal](https://portal.hedera.com/)
 - The plugin works only with `askar-anoncreds` wallet type
 
-An example configuration for the plugin can be found in [plugins-config.yml](https://github.com/openwallet-foundation/acapy-plugins/blob/main/hedera/docker/plugins-config.yml)
+An example configuration for the plugin can be found in [plugins-config.yml](https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/hedera/docker/plugins-config.yml)
 
 You can also use environment variables to configure the plugin:
 - `HEDERA_NETWORK`
@@ -72,7 +72,7 @@ FROM ghcr.io/openwallet-foundation/acapy:py3.12-1.2.2
 USER root
 
 # install plugins as binaries
-RUN pip install git+https://github.com/openwallet-foundation/acapy-plugins@main#subdirectory=hedera
+RUN pip install git+https://github.com/digital-credential-frameworks/acapy-plugins@main#subdirectory=hedera
 
 ...
 
@@ -83,7 +83,7 @@ ENTRYPOINT ["aca-py"]
 
 ```
 
-More complete example (including complete dependencies setup) can be found [in docker folder](https://github.com/openwallet-foundation/acapy-plugins/blob/main/hedera/docker/Dockerfile) 
+More complete example (including complete dependencies setup) can be found [in docker folder](https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/hedera/docker/Dockerfile) 
 
 ### Create a DID
 
@@ -162,4 +162,4 @@ A coverage report is created when ran from the devcontainer.
 
 Integration tests and configurations are hosted in `integration` folder.
 
-See corresponding [README](https://github.com/openwallet-foundation/acapy-plugins/blob/main/hedera/integration/README.md) for details.
+See corresponding [README](https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/hedera/integration/README.md) for details.

@@ -3,7 +3,7 @@
 from acapy_agent.protocols.didcomm_prefix import DIDCommPrefix
 
 SPEC_URI = (
-    "https://github.com/hyperledger/aries-rfcs/tree/"
+    "https://github.com/decentralized-identity/aries-rfcs/tree/"
     "9b0aaa39df7e8bd434126c4b33c097aae78d65bf/features/0160-connection-protocol"
 )
 ARIES_PROTOCOL = "connections/1.0"

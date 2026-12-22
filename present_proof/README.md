@@ -13,8 +13,8 @@ This is done because each protocol will override the oob invitation handler and 
 To enable the present proof plugin, add the following to your `config.yml` file:
 
 ```
-pip install git+https://github.com/openwallet-foundation/acapy-plugins@main#subdirectory=present_proof
-pip install git+https://github.com/openwallet-foundation/acapy-plugins@main#subdirectory=issue_credential
+pip install git+https://github.com/digital-credential-frameworks/acapy-plugins@main#subdirectory=present_proof
+pip install git+https://github.com/digital-credential-frameworks/acapy-plugins@main#subdirectory=issue_credential
 ```
 
 ```yaml

@@ -1,4 +1,4 @@
-label: Aries Cloud Agent + redis cache with cluster
+label: ACA-Py + redis cache with cluster
 
 # Admin
 admin: [0.0.0.0, 3001]

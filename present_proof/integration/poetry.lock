@@ -20,7 +20,7 @@ models = ["pydantic (>=2.8.2,<3.0.0)"]
 
 [package.source]
 type = "git"
-url = "https://github.com/openwallet-foundation/acapy-minimal-example.git"
+url = "https://github.com/digital-credential-frameworks/acapy-minimal-example.git"
 reference = "main"
 resolved_reference = "33e958d2e3f0863899c59ba230911c2a204ed301"
 
@@ -1363,4 +1363,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "82213596c3ad5ac9f15a0a2ee37e8bc878035b0369cc6b09e379c2839b7eeb16"
+content-hash = "f08f49ca6c433dace7dfa276ddf645231b946bbec6ba486df6aded6796a4a315"

@@ -89,7 +89,7 @@ As mentioned, the demo automatically takes care of a lot of the setup calls nece
 
 ### Integrating the Status List Plugin
 
-Documentation for the [Status List Plugin] (https://github.com/openwallet-foundation/acapy-plugins/blob/main/status_list/README.md)
+Documentation for the [Status List Plugin] (https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/status_list/README.md)
 
 1. Configuring the plugin:
 
@@ -141,7 +141,7 @@ In a production environment, the described processes would be more dynamic and i
 
 ## Architecture
 
-![oid4vci-component](https://raw.githubusercontent.com/openwallet-foundation/acapy-plugins/main/oid4vc/docs/images/oid4vci-component.png)
+![oid4vci-component](https://raw.githubusercontent.com/digital-credential-frameworks/acapy-plugins/main/oid4vc/docs/images/oid4vci-component.png)
 
 ### Public Routes
 

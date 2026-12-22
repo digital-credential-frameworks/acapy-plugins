@@ -2,7 +2,7 @@
 
 This Plugin implements [Aries RFC 0160: Connection Protocol][rfc].
 
-[rfc]: https://hyperledger.github.io/aries-rfcs/latest/features/0160-connection-protocol/
+[rfc]: https://identity.foundation/aries-rfcs/latest/features/0160-connection-protocol/
 
 ## Description
 
@@ -12,9 +12,9 @@ The Connection Protocol is included in LTS releases 0.11.X and 0.12.X. Users who
 
 Please be advised: it is NOT recommended to continue to depend on the Connection Protocol. All users should migrate to [0023 DID Exchange][didex] and [0434 Out of Band][oob] as soon as possible. Support for this protocol and plugin will be limited to bug fixes only and will eventually be abandoned altogether. Additionally, some bug reports may be met with a `WONTFIX` if the burden to support the fix is untenable.
 
-[v0.12.0]: https://github.com/hyperledger/aries-cloudagent-python/blob/main/CHANGELOG.md#0120-breaking-changes
-[didex]: https://hyperledger.github.io/aries-rfcs/latest/features/0023-did-exchange/
-[oob]: https://hyperledger.github.io/aries-rfcs/latest/features/0434-outofband/
+[v0.12.0]: https://github.com/digital-credential-frameworks/acapy/blob/main/CHANGELOG.md#0120-breaking-changes
+[didex]: https://identity.foundation/aries-rfcs/latest/features/0023-did-exchange/
+[oob]: https://identity.foundation/aries-rfcs/latest/features/0434-outofband/
 
 ## Features Cut During Migration
 

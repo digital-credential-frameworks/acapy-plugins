@@ -2265,7 +2265,7 @@ aca-py = ["acapy-agent @ git+https://github.com/openwallet-foundation/acapy.git@
 
 [package.source]
 type = "git"
-url = "https://github.com/openwallet-foundation/acapy-plugins.git"
+url = "https://github.com/digital-credential-frameworks/acapy-plugins.git"
 reference = "main"
 resolved_reference = "237f6e10eecc95be5d183f31e29bce063c4bfdcb"
 subdirectory = "present_proof"
@@ -3542,4 +3542,4 @@ aca-py = ["acapy-agent"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "7743f007741863bd893666b752d94a0d78d114b17a8ee662c8db1d1b5b923ed8"
+content-hash = "8489cce353579a5bcaed9b10f699ef65e3035960055241d6b2d97b7382d2b7f4"

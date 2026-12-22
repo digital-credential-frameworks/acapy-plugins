@@ -1,4 +1,4 @@
-label: Aries Cloud Agent + Redis Events
+label: ACA-Py + Redis Events
 
 # Admin
 admin: [0.0.0.0, 3001]

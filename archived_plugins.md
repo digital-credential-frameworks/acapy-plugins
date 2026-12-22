@@ -16,4 +16,4 @@ These plugins have been archived but still exist in the history of this repo. A 
 
 Archived Plugin         | Description                | Reason | Issue | Reference
 ------------------------|----------------------------|--------|-------|-----------
-Kafka Events | Publish inbound/outbound message queues and events to Kafka | Abandoned | [#1422](https://github.com/openwallet-foundation/acapy-plugins/issues/1422), [#746](https://github.com/openwallet-foundation/acapy-plugins/issues/746) | [3bad29d](https://github.com/openwallet-foundation/acapy-plugins/tree/3bad29d553a6c8b8150cf4f877ba34d73e630f0c/kafka_events) (Last supported ACA-Py version: 0.12.3)
+Kafka Events | Publish inbound/outbound message queues and events to Kafka | Abandoned | [#1422](https://github.com/digital-credential-frameworks/acapy-plugins/issues/1422), [#746](https://github.com/digital-credential-frameworks/acapy-plugins/issues/746) | [3bad29d](https://github.com/digital-credential-frameworks/acapy-plugins/tree/3bad29d553a6c8b8150cf4f877ba34d73e630f0c/kafka_events) (Last supported ACA-Py version: 0.12.3)
