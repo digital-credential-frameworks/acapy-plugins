@@ -954,6 +954,9 @@ app.post("/update-status", async (req, res, next) => {
   }
 });
 
+// Allowlist of the issue/ and present/ templates; blocks path traversal via credential-type.
+const SELECT_TEMPLATES = new Set(["jwt", "sdjwt", "mdoc"]);
+
 // Render Credential Issuance form
 app.get("/issue", (req, res) => {
   res.render("issue-form", {"page": "register", "registrationId": uuidv4()});
@@ -962,7 +965,11 @@ app.get("/issue/select", (req, res) => {
   console.log(req.query);
   const credType = req.query["credential-type"];
   const sdJwtVariant = Object.hasOwn(sdJwtVariants, credType) ? sdJwtVariants[credType] : undefined;
-  res.render(`issue/${sdJwtVariant ? "sdjwt" : credType}`, {"page": "register", "registrationId": uuidv4(), "lastRefreshId": sdJwtVariant?.lastRefreshId ?? ""});
+  const template = sdJwtVariant ? "sdjwt" : credType;
+  if (!SELECT_TEMPLATES.has(template)) {
+    return res.status(400).send("");
+  }
+  res.render(`issue/${template}`, {"page": "register", "registrationId": uuidv4(), "lastRefreshId": sdJwtVariant?.lastRefreshId ?? ""});
 });
 
 app.post("/issue", (req, res, next) => {
@@ -992,7 +999,11 @@ app.post("/issue", (req, res, next) => {
 
   app.get("/present/select/:id", (req, res) => {
     console.log(req.query);
-    res.render(`present/${req.query["credential-type"]}`, {"page": "register", "presentationId": req.params.id});
+    const credType = req.query["credential-type"];
+    if (!SELECT_TEMPLATES.has(credType)) {
+      return res.status(400).send("");
+    }
+    res.render(`present/${credType}`, {"page": "register", "presentationId": req.params.id});
   });
 
   // Render Presentation Exchange form
