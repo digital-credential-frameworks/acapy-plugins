@@ -7,6 +7,7 @@ from acapy_agent.tests import mock
 from acapy_agent.transport.inbound.receipt import MessageReceipt
 from acapy_agent.utils.testing import create_test_profile
 from ...messages.presentation import Presentation
+from ...models.presentation_exchange import V10PresentationExchange
 from .. import presentation_handler as test_module
 
 
@@ -66,6 +67,33 @@ class TestPresentationHandler(IsolatedAsyncioTestCase):
             self.oob_record,
         )
         assert not responder.messages
+
+    async def test_called_auto_verify_with_tracing_enabled(self):
+        self.request_context.settings["debug.auto_verify_presentation"] = True
+        self.request_context.settings["trace.enabled"] = True
+        self.request_context.settings["trace.target"] = "log"
+        self.request_context.settings["trace.tag"] = "acapy.trace"
+
+        with (
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_pres_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+        ):
+            mock_pres_mgr.return_value.receive_presentation = mock.CoroutineMock(
+                return_value=V10PresentationExchange(auto_verify=True, trace=True)
+            )
+            mock_pres_mgr.return_value.verify_presentation = mock.CoroutineMock()
+            self.request_context.message = Presentation()
+            self.request_context.connection_ready = True
+            self.request_context.connection_record = mock.MagicMock()
+            handler = test_module.PresentationHandler()
+            responder = MockResponder()
+            await handler.handle(self.request_context, responder)
+
+        assert mock_trace.call_count == 2
 
     async def test_called_auto_verify_x(self):
         with mock.patch.object(

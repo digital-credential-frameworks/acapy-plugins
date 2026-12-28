@@ -54,7 +54,7 @@ class PresentationHandler(BaseHandler):
             context.message, context.connection_record, oob_record
         )  # mgr saves record state null if need be and possible
 
-        r_time = trace_event(
+        r_time = await trace_event(
             context.settings,
             context.message,
             outcome="PresentationHandler.handle.END",
@@ -86,7 +86,7 @@ class PresentationHandler(BaseHandler):
                         )
                     )
 
-            trace_event(
+            await trace_event(
                 context.settings,
                 presentation_exchange_record,
                 outcome="PresentationHandler.handle.VERIFY",
