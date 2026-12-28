@@ -6,6 +6,7 @@ from acapy_agent.utils.testing import create_test_profile
 from acapy_agent.wallet.base import BaseWallet
 
 from .. import routes as test_module
+from ..messages.credential_offer import CredentialOffer
 from . import CRED_DEF_ID
 
 
@@ -148,6 +149,41 @@ class TestCredentialRoutes(IsolatedAsyncioTestCase):
 
             await test_module.credential_exchange_create(self.request)
 
+            mock_response.assert_called_once_with(
+                mock_cred_ex_record.serialize.return_value
+            )
+
+    async def test_credential_exchange_create_with_tracing_enabled(self):
+        self.context.settings["trace.enabled"] = True
+        self.context.settings["trace.target"] = "log"
+        self.context.settings["trace.tag"] = "acapy.trace"
+        self.request.json = mock.CoroutineMock(
+            return_value={
+                "credential_proposal": {
+                    "attributes": [{"name": "attr", "value": "value"}]
+                },
+                "trace": True,
+            }
+        )
+
+        with (
+            mock.patch.object(test_module, "ConnRecord", autospec=True),
+            mock.patch.object(
+                test_module, "CredentialManager", autospec=True
+            ) as mock_credential_manager,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response") as mock_response,
+        ):
+            mock_cred_ex_record = mock.MagicMock()
+            mock_credential_manager.return_value.prepare_send = mock.CoroutineMock(
+                return_value=(mock_cred_ex_record, CredentialOffer())
+            )
+
+            await test_module.credential_exchange_create(self.request)
+
+            assert mock_trace.await_count == 2
             mock_response.assert_called_once_with(
                 mock_cred_ex_record.serialize.return_value
             )

@@ -67,7 +67,7 @@ class CredentialRequestHandler(BaseHandler):
                     thread_id=thread_id,
                 )
             )
-        r_time = trace_event(
+        r_time = await trace_event(
             context.settings,
             context.message,
             outcome="CredentialRequestHandler.handle.END",
@@ -111,7 +111,7 @@ class CredentialRequestHandler(BaseHandler):
                             )
                         )
 
-                trace_event(
+                await trace_event(
                     context.settings,
                     credential_issue_message,
                     outcome="CredentialRequestHandler.issue.END",

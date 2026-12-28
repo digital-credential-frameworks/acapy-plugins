@@ -57,7 +57,7 @@ class CredentialIssueHandler(BaseHandler):
             ),
         )  # mgr only finds, saves record: on exception, saving state null is hopeless
 
-        r_time = trace_event(
+        r_time = await trace_event(
             context.settings,
             context.message,
             outcome="CredentialIssueHandler.handle.END",
@@ -93,7 +93,7 @@ class CredentialIssueHandler(BaseHandler):
                 cred_ex_record
             )
 
-            trace_event(
+            await trace_event(
                 context.settings,
                 credential_ack_message,
                 outcome="CredentialIssueHandler.handle.STORE",

@@ -60,7 +60,7 @@ class CredentialOfferHandler(BaseHandler):
             context.message, connection_id
         )  # mgr only finds, saves record: on exception, saving state null is hopeless
 
-        r_time = trace_event(
+        r_time = await trace_event(
             context.settings,
             context.message,
             outcome="CredentialOfferHandler.handle.END",
@@ -106,7 +106,7 @@ class CredentialOfferHandler(BaseHandler):
                         )
                     )
 
-            trace_event(
+            await trace_event(
                 context.settings,
                 credential_request_message,
                 outcome="CredentialOfferHandler.handle.REQUEST",

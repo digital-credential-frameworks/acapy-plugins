@@ -54,7 +54,7 @@ class CredentialAckHandler(BaseHandler):
             ),
         )
 
-        trace_event(
+        await trace_event(
             context.settings,
             context.message,
             outcome="CredentialAckHandler.handle.END",

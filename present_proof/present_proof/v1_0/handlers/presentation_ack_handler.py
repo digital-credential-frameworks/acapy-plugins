@@ -49,7 +49,7 @@ class PresentationAckHandler(BaseHandler):
             context.message, context.connection_record
         )
 
-        trace_event(
+        await trace_event(
             context.settings,
             context.message,
             outcome="PresentationAckHandler.handle.END",

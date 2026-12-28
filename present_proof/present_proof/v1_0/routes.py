@@ -618,7 +618,7 @@ async def presentation_exchange_send_proposal(request: web.BaseRequest):
 
     await outbound_handler(presentation_proposal_message, connection_id=connection_id)
 
-    trace_event(
+    await trace_event(
         context.settings,
         presentation_proposal_message,
         outcome="presentation_exchange_propose.END",
@@ -696,7 +696,7 @@ async def presentation_exchange_create_request(request: web.BaseRequest):
         # other party does not care about our false protocol start
         raise web.HTTPBadRequest(reason=err.roll_up)
 
-    trace_event(
+    await trace_event(
         context.settings,
         presentation_request_message,
         outcome="presentation_exchange_create_request.END",
@@ -784,7 +784,7 @@ async def presentation_exchange_send_free_request(request: web.BaseRequest):
 
     await outbound_handler(presentation_request_message, connection_id=connection_id)
 
-    trace_event(
+    await trace_event(
         context.settings,
         presentation_request_message,
         outcome="presentation_exchange_send_request.END",
@@ -880,7 +880,7 @@ async def presentation_exchange_send_bound_request(request: web.BaseRequest):
     )
     await outbound_handler(presentation_request_message, connection_id=conn_id)
 
-    trace_event(
+    await trace_event(
         context.settings,
         presentation_request_message,
         outcome="presentation_exchange_send_request.END",
@@ -998,7 +998,7 @@ async def presentation_exchange_send_presentation(request: web.BaseRequest):
         presentation_message, connection_id=pres_ex_record.connection_id
     )
 
-    trace_event(
+    await trace_event(
         context.settings,
         presentation_message,
         outcome="presentation_exchange_send_request.END",
@@ -1070,7 +1070,7 @@ async def presentation_exchange_verify_presentation(request: web.BaseRequest):
     except PresentationManagerError as err:
         return web.HTTPBadRequest(reason=err.roll_up)
 
-    trace_event(
+    await trace_event(
         context.settings,
         pres_ex_record,
         outcome="presentation_exchange_verify.END",

@@ -6,12 +6,15 @@ from acapy_agent.anoncreds.models.presentation_request import (
     AnonCredsPresentationReqAttrSpecSchema,
 )
 from acapy_agent.indy.holder import IndyHolder
+from acapy_agent.indy.models.pres_preview import IndyPresPreview
 from acapy_agent.storage.error import StorageNotFoundError
 from acapy_agent.tests import mock
 from acapy_agent.utils.testing import create_test_profile
 from marshmallow import ValidationError
 
 from .. import routes as test_module
+from ..messages.presentation import Presentation
+from ..messages.presentation_request import PresentationRequest
 from ..models.presentation_exchange import V10PresentationExchange
 
 
@@ -356,6 +359,185 @@ class TestProofRoutes(IsolatedAsyncioTestCase):
         ):
             with self.assertRaises(test_module.web.HTTPBadRequest):
                 await test_module.presentation_exchange_verify_presentation(self.request)
+
+    async def test_presentation_exchange_routes_with_tracing_enabled(self):
+        self.context.settings["trace.enabled"] = True
+        self.context.settings["trace.target"] = "log"
+        self.context.settings["trace.tag"] = "acapy.trace"
+
+        ready_conn = mock.MagicMock(is_ready=True, connection_id="conn-1")
+        proof_req = {
+            "name": "proof",
+            "version": "1.0",
+            "nonce": "12345",
+            "requested_attributes": {},
+            "requested_predicates": {},
+        }
+
+        # 1. presentation_exchange_send_proposal
+        self.request.json = mock.CoroutineMock(
+            return_value={
+                "connection_id": "conn-1",
+                "presentation_proposal": IndyPresPreview().serialize(),
+                "trace": True,
+            }
+        )
+        with (
+            mock.patch.object(
+                test_module.ConnRecord,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=ready_conn),
+            ),
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.create_exchange_for_proposal = mock.CoroutineMock(
+                return_value=V10PresentationExchange(trace=True)
+            )
+            await test_module.presentation_exchange_send_proposal(self.request)
+            mock_trace.assert_awaited_once()
+
+        # 2. presentation_exchange_create_request
+        self.request.json = mock.CoroutineMock(
+            return_value={"proof_request": dict(proof_req), "trace": True}
+        )
+        with (
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.create_exchange_for_request = mock.CoroutineMock(
+                return_value=V10PresentationExchange(trace=True)
+            )
+            await test_module.presentation_exchange_create_request(self.request)
+            mock_trace.assert_awaited_once()
+
+        # 3. presentation_exchange_send_free_request
+        self.request.json = mock.CoroutineMock(
+            return_value={
+                "connection_id": "conn-1",
+                "proof_request": dict(proof_req),
+                "trace": True,
+            }
+        )
+        with (
+            mock.patch.object(
+                test_module.ConnRecord,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=ready_conn),
+            ),
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.create_exchange_for_request = mock.CoroutineMock(
+                return_value=V10PresentationExchange(trace=True)
+            )
+            await test_module.presentation_exchange_send_free_request(self.request)
+            mock_trace.assert_awaited_once()
+
+        # 4. presentation_exchange_send_bound_request
+        self.request.match_info = {"pres_ex_id": "px-1"}
+        self.request.json = mock.CoroutineMock(return_value={"trace": True})
+        bound_rec = V10PresentationExchange(
+            state=V10PresentationExchange.STATE_PROPOSAL_RECEIVED,
+            connection_id="conn-1",
+            trace=True,
+        )
+        with (
+            mock.patch.object(
+                test_module.V10PresentationExchange,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=bound_rec),
+            ),
+            mock.patch.object(
+                test_module.ConnRecord,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=ready_conn),
+            ),
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.create_bound_request = mock.CoroutineMock(
+                return_value=(bound_rec, PresentationRequest())
+            )
+            await test_module.presentation_exchange_send_bound_request(self.request)
+            mock_trace.assert_awaited_once()
+
+        # 5. presentation_exchange_send_presentation
+        req_rec = V10PresentationExchange(
+            state=V10PresentationExchange.STATE_REQUEST_RECEIVED,
+            connection_id="conn-1",
+            trace=True,
+        )
+        with (
+            mock.patch.object(
+                test_module.V10PresentationExchange,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=req_rec),
+            ),
+            mock.patch.object(
+                test_module.ConnRecord,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=ready_conn),
+            ),
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.create_presentation = mock.CoroutineMock(
+                return_value=(req_rec, Presentation())
+            )
+            await test_module.presentation_exchange_send_presentation(self.request)
+            mock_trace.assert_awaited_once()
+
+        # 6. presentation_exchange_verify_presentation
+        pres_rec = V10PresentationExchange(
+            state=V10PresentationExchange.STATE_PRESENTATION_RECEIVED,
+            connection_id="conn-1",
+            trace=True,
+        )
+        with (
+            mock.patch.object(
+                test_module.V10PresentationExchange,
+                "retrieve_by_id",
+                mock.CoroutineMock(return_value=pres_rec),
+            ),
+            mock.patch.object(
+                test_module, "PresentationManager", autospec=True
+            ) as mock_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+            mock.patch.object(test_module.web, "json_response"),
+        ):
+            mock_mgr.return_value.verify_presentation = mock.CoroutineMock(
+                return_value=pres_rec
+            )
+            await test_module.presentation_exchange_verify_presentation(self.request)
+            mock_trace.assert_awaited_once()
 
     async def test_presentation_exchange_problem_report(self):
         self.request.json = mock.CoroutineMock()

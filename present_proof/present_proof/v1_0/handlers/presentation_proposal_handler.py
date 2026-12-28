@@ -46,7 +46,7 @@ class PresentationProposalHandler(BaseHandler):
             context.message, context.connection_record
         )  # mgr only creates, saves record: on exception, saving state null is hopeless
 
-        r_time = trace_event(
+        r_time = await trace_event(
             context.settings,
             context.message,
             outcome="PresentationProposalHandler.handle.END",
@@ -80,7 +80,7 @@ class PresentationProposalHandler(BaseHandler):
                         )
                     )
 
-            trace_event(
+            await trace_event(
                 context.settings,
                 presentation_request_message,
                 outcome="PresentationProposalHandler.handle.PRESENT",

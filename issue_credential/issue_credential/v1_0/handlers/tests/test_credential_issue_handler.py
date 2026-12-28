@@ -6,6 +6,7 @@ from acapy_agent.messaging.responder import MockResponder
 from acapy_agent.tests import mock
 from acapy_agent.transport.inbound.receipt import MessageReceipt
 from acapy_agent.utils.testing import create_test_profile
+from ...messages.credential_ack import CredentialAck
 from ...messages.credential_issue import CredentialIssue
 from .. import credential_issue_handler as test_module
 
@@ -81,6 +82,44 @@ class TestCredentialIssueHandler(IsolatedAsyncioTestCase):
             request_context
         )
         assert mock_cred_mgr.return_value.send_credential_ack.call_count == 1
+
+    async def test_called_auto_store_with_tracing_enabled(self):
+        request_context = RequestContext.test_context(await create_test_profile())
+        request_context.message_receipt = MessageReceipt()
+        request_context.settings["debug.auto_store_credential"] = True
+        request_context.settings["trace.enabled"] = True
+        request_context.settings["trace.target"] = "log"
+        request_context.settings["trace.tag"] = "acapy.trace"
+        request_context.connection_record = mock.MagicMock()
+
+        mock_oob_processor = mock.MagicMock(OobMessageProcessor, autospec=True)
+        mock_oob_processor.find_oob_record_for_inbound_message = mock.CoroutineMock(
+            return_value=mock.MagicMock()
+        )
+        request_context.injector.bind_instance(OobMessageProcessor, mock_oob_processor)
+
+        with (
+            mock.patch.object(
+                test_module, "CredentialManager", autospec=True
+            ) as mock_cred_mgr,
+            mock.patch.object(
+                test_module, "trace_event", wraps=test_module.trace_event
+            ) as mock_trace,
+        ):
+            mock_cred_mgr.return_value = mock.MagicMock(
+                receive_credential=mock.CoroutineMock(),
+                store_credential=mock.CoroutineMock(),
+                send_credential_ack=mock.CoroutineMock(
+                    return_value=(mock.MagicMock(), CredentialAck())
+                ),
+            )
+            request_context.message = CredentialIssue()
+            request_context.connection_ready = True
+            handler = test_module.CredentialIssueHandler()
+            responder = MockResponder()
+            await handler.handle(request_context, responder)
+
+        assert mock_trace.call_count == 2
 
     async def test_called_auto_store_x(self):
         request_context = RequestContext.test_context(await create_test_profile())
