@@ -1661,8 +1661,7 @@
 <li>(9) This option finds open Dependabot PRs that update a <code>pyproject.toml</code> version
   constraint (rather than just a <code>poetry.lock</code> entry), extracts each change, and
   reports which local <code>pyproject.toml</code> files still carry the old version or a
-  different version. Pass <code>--apply</code> on the command line (<code>python repo_manager.py 9
-  --apply</code>) to have the script update the exact-match files in place and
+  different version. Pass <code>--apply</code> on the command line (<code>python repo_manager.py 9 --apply</code>) to have the script update the exact-match files in place and
   regenerate their <code>poetry.lock</code> files automatically. Files flagged as having a
   <em>different</em> version are listed for manual review but are never modified
   automatically.</li>

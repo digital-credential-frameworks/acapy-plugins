@@ -1926,19 +1926,20 @@ routes.</p>
 <h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Sphereon Wallet App on your mobile device</li>
-<li>Docker + Docker Compose</li>
-<li>Ngrok Account (free tier is okay)</li>
+<li>Docker Compose (default) or another <a href="demo/README.md">Compose engine</a></li>
+<li>An enrolled zrok CLI (default), or an ngrok account</li>
 </ul>
 <h3 id="steps-to-run-the-demo">Steps to Run the Demo<a class="headerlink" href="#steps-to-run-the-demo" title="Permanent link">&para;</a></h3>
-<p>First, you'll have to get your authtoken from ngrok. Note this value down.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>oid4vc/demo
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>docker-compose<span class="w"> </span>build
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"NGROK_AUTHTOKEN=&lt;PASTE YOUR AUTHTOKEN HERE&gt;"</span><span class="w"> </span>&gt;<span class="w"> </span>.env
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>docker-compose<span class="w"> </span>up
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>docker-compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">  </span><span class="c1"># Clean up</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>oid4vc/demo/reference-as
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>./zrok.sh<span class="w"> </span>up<span class="w"> </span>--build
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>./zrok.sh<span class="w"> </span>down<span class="w"> </span>-v
 </code></pre></div>
-<p>If you're using Apple Silicon, you may have to separately build the image with the appropriate platform flag (from the <code>demo</code> directory):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_DEFAULT_PLATFORM</span><span class="o">=</span>linux/amd64<span class="w"> </span>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--tag<span class="w"> </span>oid4vc<span class="w"> </span>../..
+<p>For ngrok, set <code>NGROK_AUTHTOKEN</code> in <code>.env</code> and use <code>./ngrok.sh up --build</code> and
+<code>./ngrok.sh down -v</code> instead. Use the same script to start and stop a demo.</p>
+<p>See the <a href="demo/README.md">demo overview</a> for both variants and their setup instructions.</p>
+<p>If you're using Apple Silicon, you may have to separately build the image with the appropriate platform flag (from <code>oid4vc</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_DEFAULT_PLATFORM</span><span class="o">=</span>linux/amd64<span class="w"> </span>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--tag<span class="w"> </span>oid4vc<span class="w"> </span>.
 </code></pre></div>
 <h3 id="demo-flow">Demo Flow<a class="headerlink" href="#demo-flow" title="Permanent link">&para;</a></h3>
 <p>Navigate to <code>http://localhost:3002</code> in your browser. You will start at the landing page. The sidebar has buttons to take you to the issuance and presentation pages.</p>
