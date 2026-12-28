@@ -7,8 +7,9 @@ from acapy_agent.messaging.models.base import BaseModelError
 from acapy_agent.messaging.request_context import RequestContext
 from acapy_agent.messaging.responder import BaseResponder
 from acapy_agent.storage.error import StorageError
-from acapy_agent.utils.tracing import get_timer, trace_event
+from acapy_agent.utils.tracing import get_timer
 from .. import problem_report_for_record
+from .._tracing import trace_event
 from ..manager import CredentialManager, CredentialManagerError
 from ..messages.credential_issue import CredentialIssue
 from ..messages.credential_problem_report import ProblemReportReason

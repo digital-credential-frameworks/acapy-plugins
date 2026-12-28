@@ -54,7 +54,7 @@ from acapy_agent.protocols.out_of_band.v1_0.routes import (
 from acapy_agent.protocols.present_proof.v2_0.models.pres_exchange import V20PresExRecord
 from acapy_agent.revocation.models.issuer_cred_rev_record import IssuerCredRevRecord
 from acapy_agent.storage.error import StorageError, StorageNotFoundError
-from acapy_agent.utils.tracing import AdminAPIMessageTracingSchema, get_timer, trace_event
+from acapy_agent.utils.tracing import AdminAPIMessageTracingSchema, get_timer
 from acapy_agent.wallet.util import default_did_from_verkey
 from aiohttp import web
 from aiohttp_apispec import (
@@ -69,6 +69,7 @@ from marshmallow import ValidationError, fields, validate
 from present_proof.v1_0.models.presentation_exchange import V10PresentationExchange
 
 from . import problem_report_for_record, report_problem
+from ._tracing import trace_event
 from .manager import CredentialManager, CredentialManagerError
 from .message_types import SPEC_URI
 from .messages.credential_problem_report import ProblemReportReason
