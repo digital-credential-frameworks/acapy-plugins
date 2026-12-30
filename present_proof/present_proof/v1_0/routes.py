@@ -53,7 +53,7 @@ from acapy_agent.protocols.present_proof.v2_0.models.pres_exchange import (
 )
 from acapy_agent.storage.base import DEFAULT_PAGE_SIZE, MAXIMUM_PAGE_SIZE
 from acapy_agent.storage.error import StorageError, StorageNotFoundError
-from acapy_agent.utils.tracing import AdminAPIMessageTracingSchema, get_timer, trace_event
+from acapy_agent.utils.tracing import AdminAPIMessageTracingSchema, get_timer
 from acapy_agent.wallet.error import WalletNotFoundError
 from aiohttp import web
 from aiohttp_apispec import (
@@ -68,6 +68,7 @@ from marshmallow import ValidationError, fields, validate
 from marshmallow.validate import Range
 
 from . import problem_report_for_record, report_problem
+from ._tracing import trace_event
 from .manager import PresentationManager, PresentationManagerError
 from .message_types import ATTACH_DECO_IDS, PRESENTATION_REQUEST, SPEC_URI
 from .messages.presentation_problem_report import ProblemReportReason

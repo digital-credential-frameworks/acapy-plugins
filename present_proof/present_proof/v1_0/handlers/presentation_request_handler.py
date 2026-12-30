@@ -9,9 +9,10 @@ from acapy_agent.messaging.models.base import BaseModelError
 from acapy_agent.messaging.request_context import RequestContext
 from acapy_agent.messaging.responder import BaseResponder
 from acapy_agent.storage.error import StorageError, StorageNotFoundError
-from acapy_agent.utils.tracing import get_timer, trace_event
+from acapy_agent.utils.tracing import get_timer
 from acapy_agent.wallet.error import WalletNotFoundError
 from .. import problem_report_for_record
+from .._tracing import trace_event
 from ..manager import PresentationManager
 from ..messages.presentation_problem_report import ProblemReportReason
 from ..messages.presentation_request import PresentationRequest

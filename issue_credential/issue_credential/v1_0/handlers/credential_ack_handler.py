@@ -4,7 +4,8 @@ from acapy_agent.core.oob_processor import OobMessageProcessor
 from acapy_agent.messaging.base_handler import BaseHandler, HandlerException
 from acapy_agent.messaging.request_context import RequestContext
 from acapy_agent.messaging.responder import BaseResponder
-from acapy_agent.utils.tracing import get_timer, trace_event
+from acapy_agent.utils.tracing import get_timer
+from .._tracing import trace_event
 from ..manager import CredentialManager
 from ..messages.credential_ack import CredentialAck
 
