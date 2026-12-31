@@ -16,7 +16,7 @@
          extension needs keycloak-server-spi-private and keycloak-services,
          which no Keycloak BOM manages, so all Keycloak artifacts share this
          one version property. -->
-    <keycloak.version>26.8.0</keycloak.version>
+    <keycloak.version>26.8.3</keycloak.version>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- Integration tests live in src/it and only build with -Pit -->
